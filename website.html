@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OilTrade - The first specialized platform in Algeria for buying and selling used cooking oil. Turn waste into value while helping the environment.">
+    <title>OilTrade - Used Cooking Oil Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS Variables - App Color Palette ===== */
+        :root {
+            /* Matching app colors: amber/gold primary, green secondary */
+            --primary: #F0A500;
+            --primary-dark: #C88200;
+            --primary-light: #FFB733;
+            --secondary: #3FB950;
+            --accent: #4E9669;
+            --dark: #2D5F3F;
+            --light: #F7F8F5;
+            --light-secondary: #EEF0EB;
+            --text: #1f2937;
+            --text-light: #4b5563;
+            --white: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(240, 165, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(240, 165, 0, 0.15);
+            --shadow-lg: 0 8px 24px rgba(240, 165, 0, 0.2);
+            --shadow-hover: 0 12px 32px rgba(240, 165, 0, 0.25);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 30px;
+        }
+        
+        /* ===== Reset & Base ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* ===== Typography ===== */
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        p {
+            color: var(--text-light);
+        }
+        
+        /* ===== Header ===== */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a3a26 100%);
+            color: var(--white);
+            padding: 16px 0;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .logo img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--white);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+        
+        .logo img:hover {
+            transform: scale(1.1) rotate(5deg);
+            border-color: var(--white);
+        }
+        
+        .logo h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 500;
+            font-size: 15px;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* ===== Hero Section ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a3a26 50%, #0f2318 100%);
+            color: var(--white);
+            padding: 100px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 52px;
+            margin-bottom: 24px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 48px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .download-btn {
+            background: var(--primary);
+            color: #1a1a00;
+            padding: 18px 36px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(240, 165, 0, 0.35);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 28px rgba(240, 165, 0, 0.45);
+            background: var(--primary-light);
+            color: #1a1a00;
+        }
+        
+        .download-btn i {
+            font-size: 26px;
+        }
+        
+        /* ===== Section Title ===== */
+        .section-title {
+            text-align: center;
+            color: var(--dark);
+            margin-bottom: 56px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 38px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        /* ===== About Section ===== */
+        .about {
+            background-color: var(--white);
+            padding: 100px 0;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 320px;
+        }
+        
+        .about-text p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            margin-bottom: 20px;
+            line-height: 1.9;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 320px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* ===== Features Section ===== */
+        .features {
+            background-color: var(--light);
+            padding: 100px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+        
+        .feature-card {
+            background: var(--white);
+            padding: 36px 28px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+        
+        .feature-card i {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 24px;
+            display: inline-block;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover i {
+            color: var(--secondary);
+            transform: scale(1.1);
+        }
+        
+        .feature-card h3 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--dark);
+            margin-bottom: 16px;
+            font-size: 22px;
+        }
+        
+        .feature-card p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        /* ===== How It Works ===== */
+        .how-it-works {
+            background-color: var(--white);
+            padding: 100px 0;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 220px;
+            text-align: center;
+            padding: 40px 24px;
+            position: relative;
+            background: linear-gradient(180deg, var(--light) 0%, var(--white) 100%);
+            border-radius: var(--radius-lg);
+            transition: var(--transition);
+        }
+        
+        .step:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .step:not(:last-child)::after {
+            content: '\f054';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary);
+            font-size: 20px;
+            z-index: 1;
+        }
+        
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            margin: 0 auto 24px;
+            box-shadow: 0 8px 20px rgba(15, 106, 18, 0.3);
+        }
+        
+        .step h3 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--dark);
+            margin-bottom: 16px;
+            font-size: 22px;
+        }
+        
+        .step p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+        }
+        
+        /* ===== Our Services ===== */
+        .services {
+            background-color: var(--light);
+            padding: 100px 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 60px;
+        }
+        
+        .service-card {
+            background: var(--white);
+            padding: 44px 36px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-card i {
+            font-size: 56px;
+            color: var(--primary);
+            margin-bottom: 28px;
+            display: inline-block;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover i {
+            color: var(--secondary);
+            transform: translateY(-4px);
+        }
+        
+        .service-card h3 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .service-card p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+        
+        /* ===== Advertise Section ===== */
+        .advertise {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a3a26 100%);
+            padding: 80px 0;
+        }
+
+        .advertise-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(255,248,231,0.10) 0%, rgba(255,240,194,0.07) 100%);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(240, 165, 0, 0.4);
+            padding: 48px 48px;
+            text-align: center;
+        }
+
+        .advertise-inner .ad-icon {
+            font-size: 56px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .advertise-inner h2 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--white);
+            font-size: 32px;
+            margin-bottom: 14px;
+        }
+
+        .advertise-inner p {
+            color: rgba(255,255,255,0.75);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            max-width: 560px;
+            margin: 0 auto 32px;
+            line-height: 1.8;
+        }
+
+        .ad-contact-rows {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .ad-contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .ad-contact-pill.phone {
+            background: rgba(63, 185, 80, 0.2);
+            border: 1px solid rgba(63, 185, 80, 0.5);
+            color: #7de890;
+        }
+
+        .ad-contact-pill.email {
+            background: rgba(240, 165, 0, 0.2);
+            border: 1px solid rgba(240, 165, 0, 0.5);
+            color: var(--primary-light);
+        }
+
+        .ad-contact-pill.whatsapp {
+            background: rgba(37, 211, 102, 0.15);
+            border: 1px solid rgba(37, 211, 102, 0.45);
+            color: #5de890;
+        }
+
+        .ad-contact-pill:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .ad-contact-pill i {
+            font-size: 18px;
+        }
+
+        .advertise-inner .ad-note {
+            color: rgba(255,255,255,0.45);
+            font-size: 13px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        @media (max-width: 600px) {
+            .advertise-inner {
+                padding: 36px 24px;
+            }
+            .advertise-inner h2 {
+                font-size: 24px;
+            }
+        }
+
+        /* ===== Contact Section ===== */
+        .contact {
+            background-color: var(--white);
+            padding: 100px 0;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin-top: 60px;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+            min-width: 240px;
+            max-width: 320px;
+            padding: 36px 28px;
+            background: linear-gradient(180deg, var(--light) 0%, var(--white) 100%);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-item i {
+            font-size: 44px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover i {
+            color: var(--secondary);
+            transform: scale(1.15);
+        }
+
+        .contact-item h3 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .contact-item p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        /* ===== Footer ===== */
+        footer {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a3a26 100%);
+            color: var(--white);
+            padding: 70px 0 30px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 280px;
+        }
+        
+        .footer-section h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            margin-bottom: 24px;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .footer-section > p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #cccccc;
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+        
+        .footer-section a {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #cccccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 14px;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+        
+        .footer-section a:hover {
+            color: var(--secondary);
+            transform: translateX(6px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .copyright p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #999999;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        /* ===== Animations ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        /* ===== Responsive Design ===== */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 40px;
+            }
+            
+            .step:not(:last-child)::after {
+                display: none;
+            }
+            
+            .steps {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 17px;
+            }
+            
+            .download-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .download-btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 22px;
+            }
+            
+            .nav-links {
+                gap: 14px;
+                font-size: 13px;
+            }
+            
+            .hero h2 {
+                font-size: 26px;
+            }
+            
+            .hero p {
+                font-size: 15px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="c:\Users\Dell\Desktop\oilico.ico" alt="OilTrade Logo" loading="lazy">
+                <h1>OilTrade</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#advertise">Advertise</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Used Cooking Oil Marketplace</h2>
+            <p>Sell your used cooking oil from home or restaurant. We buy and connect with businesses who need it. Turn waste into value while helping the environment.</p>
+            <div class="download-buttons">
+                <a href="#" class="download-btn" aria-label="Download on Google Play">
+                    <i class="fab fa-google-play"></i>
+                    <span>Download on Google Play</span>
+                </a>
+                <a href="#" class="download-btn" aria-label="Download on App Store">
+                    <i class="fab fa-app-store"></i>
+                    <span>Download on App Store</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About OilTrade</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="c:\Users\Dell\Desktop\oil.jpg" alt="About OilTrade - Used Cooking Oil Collection" loading="lazy">
+                </div>
+                <div class="about-text">
+                    <p>OilTrade is the first specialized platform in Algeria for buying used cooking oil from households and restaurants, and selling it to businesses and organic brands that need it for their operations.</p>
+                    <p>We act as an organized intermediary that collects used oil from various sources, stores it properly, and sells it to entities that use it in their industries. This creates an efficient, safe, and sustainable system for all parties involved.</p>
+                    <p>Join thousands of users who have transformed their used cooking oil from a disposal problem into a valuable resource while contributing to environmental protection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-home"></i>
+                    <h3>Buy from Households</h3>
+                    <p>We purchase used cooking oil directly from households. Schedule a pickup and get paid for your used oil.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Buy from Restaurants</h3>
+                    <p>Commercial collection services for restaurants, hotels, and fast-food chains. Regular pickups with competitive pricing.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-industry"></i>
+                    <h3>Sell to Businesses</h3>
+                    <p>We supply quality used cooking oil to businesses, factories, and organic brands that need it for their production processes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Register & List</h3>
+                    <p>Create an account and list your available used cooking oil with quantity and type.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Schedule Pickup</h3>
+                    <p>Choose a convenient time for our agent to collect the oil from your location.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Collection & Payment</h3>
+                    <p>Our agent collects the oil and you receive immediate payment through the app.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Supply to Businesses</h3>
+                    <p>We supply the collected oil to businesses and factories that need it for production.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Platform Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Easy Selling</h3>
+                    <p>Sell your used cooking oil with just a few taps. We handle collection and payment.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Scheduled Pickups</h3>
+                    <p>Choose pickup times that work for you. We offer flexible scheduling options.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Eco-Friendly</h3>
+                    <p>Proper disposal prevents environmental pollution. Turn waste into valuable resources.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>Organic Promotion</h3>
+                    <p>We promote organic and eco-friendly products within our platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone</h3>
+                    <p>+213 674750378</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>startuup634@gmail.com</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Address</h3>
+                    <p>Batna, Algeria</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advertise Section -->
+    <section class="advertise" id="advertise">
+        <div class="container">
+            <div class="advertise-inner">
+                <i class="fas fa-bullhorn ad-icon"></i>
+                <h2>Want to Advertise With Us?</h2>
+                <p>List your organic or eco-friendly product on OilTrade and reach thousands of customers across Algeria. Contact us to get your product featured on our platform.</p>
+                <div class="ad-contact-rows">
+                    <a href="https://mail.google.com/mail/?view=cm&to=startuup634@gmail.com" target="_blank" rel="noopener" class="ad-contact-pill email">
+                        <i class="fas fa-envelope"></i>
+                        startuup634@gmail.com
+                    </a>
+                    <a href="https://wa.me/213674750378" class="ad-contact-pill whatsapp" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp Us
+                    </a>
+                </div>
+                <p class="ad-note">💡 We review all submissions and get back within 48 hours</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>OilTrade</h3>
+                    <p>The first specialized platform in Algeria for buying and selling used cooking oil.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#about">About Us</a>
+                    <a href="#services">Services</a>
+                    <a href="#how-it-works">How It Works</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Business Partners</h3>
+                    <p>Interested in buying used cooking oil for your business?</p>
+                    <p>Contact us for bulk purchasing options.</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>All rights reserved &copy; 2025 OilTrade Platform</p>
+                <p>Master's Thesis Project - University of Batna 2</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Apply animation to cards
+            const animatedElements = document.querySelectorAll('.feature-card, .step, .service-card, .contact-item');
+            animatedElements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(element);
+            });
+            
+            // Initial animation with staggered delay
+            setTimeout(() => {
+                animatedElements.forEach((element, index) => {
+                    setTimeout(() => {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 200);
+            
+            // Navbar background on scroll
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.2)';
+                } else {
+                    header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
